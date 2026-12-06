@@ -77,6 +77,14 @@ mod win {
         WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TRANSPARENT,
     };
 
+    const CHANNEL_URL: &str = "https://t.me/NotLovedByGod";
+
+    /// Opens the Telegram channel in the default browser. The overlay runs as administrator; handing the URL to
+    /// explorer.exe lets the already running (non-elevated) shell open it, so the browser does not start elevated.
+    fn open_channel() {
+        let _ = std::process::Command::new("explorer.exe").arg(CHANNEL_URL).spawn();
+    }
+
     fn to_hotkey(s: &str) -> Option<HotKey> {
         let hk = parse_hotkey(s)?;
         let mut m = Modifiers::empty();
@@ -270,6 +278,7 @@ mod win {
         game_focus: Arc<AtomicBool>,
         _tray: Option<TrayIcon>,
         toggle_id: Option<tray_icon::menu::MenuId>,
+        channel_id: Option<tray_icon::menu::MenuId>,
         quit_id: Option<tray_icon::menu::MenuId>,
         active: Option<String>,
         error: Option<String>,
@@ -293,6 +302,7 @@ mod win {
                 game_focus: Arc::new(AtomicBool::new(false)),
                 _tray: None,
                 toggle_id: None,
+                channel_id: None,
                 quit_id: None,
                 active: None,
                 error: None,
@@ -406,8 +416,10 @@ mod win {
 
             let menu = Menu::new();
             let toggle = MenuItem::new("Показать / скрыть", true, None);
+            let channel = MenuItem::new("Телеграм-канал", true, None);
             let quit = MenuItem::new("Выход", true, None);
             let _ = menu.append(&toggle);
+            let _ = menu.append(&channel);
             let _ = menu.append(&quit);
             let rgba = include_bytes!("../assets/tray32.rgba").to_vec();
             if let Ok(icon) = Icon::from_rgba(rgba, 32, 32) {
@@ -419,6 +431,7 @@ mod win {
                     .ok();
             }
             p.toggle_id = Some(toggle.id().clone());
+            p.channel_id = Some(channel.id().clone());
             p.quit_id = Some(quit.id().clone());
             p
         }
@@ -522,6 +535,9 @@ mod win {
                 }
                 if Some(&ev.id) == self.toggle_id.as_ref() {
                     return TrayAction::Toggle;
+                }
+                if Some(&ev.id) == self.channel_id.as_ref() {
+                    open_channel();
                 }
             }
             TrayAction::None
