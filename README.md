@@ -21,5 +21,10 @@
 
 InVision не связан с Riot Games и использует неофициальный API клиента — на свой риск.
 
+## Релизы
+Готовый `InVision.exe` лежит в [Releases](https://github.com/notlovedbygod/InVision/releases).
+Новый релиз: поднять `version` в `Cargo.toml`, закоммитить в `main` и запушить тег с той же версией:
+`git tag v0.1.0 && git push origin v0.1.0`. GitHub Actions прогонит тесты, соберёт exe и прикрепит его к релизу.
+
 ## Тесты логики
 `cargo test --release --no-default-features --lib`
