@@ -24,7 +24,7 @@ InVision не связан с Riot Games и использует неофици�
 ## Релизы
 Готовый `InVision.exe` лежит в [Releases](https://github.com/notlovedbygod/InVision/releases).
 Новый релиз: поднять `version` в `Cargo.toml`, закоммитить в `main` и запушить тег с той же версией:
-`git tag v0.1.0 && git push origin v0.1.0`. Или на сайте: Releases → Draft a new release → тег `v0.1.0` → Publish release.
+`git tag v1.0.0 && git push origin v1.0.0`. Или на сайте: Releases → Draft a new release → тег `v1.0.0` → Publish release.
 GitHub Actions прогонит тесты, соберёт exe и прикрепит его к релизу.
 
 ## Тесты логики
