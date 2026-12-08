@@ -83,9 +83,9 @@ pub fn party_mates(allies: &[RowVm], enemies: &[RowVm], puuid: &str) -> Vec<char
 
 /// Valorant collection screen: 4 columns of (section title, weapons in that section).
 const COLLECTION: [&[(&str, &[&str])]; 4] = [
-    &[("SIDEARMS", &["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff"])],
+    &[("SIDEARMS", &["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Bandit"])],
     &[("SMGS", &["Stinger", "Spectre"]), ("SHOTGUNS", &["Bucky", "Judge"])],
-    &[("RIFLES", &["Bulldog", "Guardian", "Phantom", "Vandal"]), ("MELEE", &["Melee"])],
+    &[("RIFLES", &["Bulldog", "Guardian", "Phantom", "Vandal", "Warden"]), ("MELEE", &["Melee"])],
     &[("SNIPER RIFLES", &["Marshal", "Outlaw", "Operator"]), ("MACHINE GUNS", &["Ares", "Odin"])],
 ];
 
@@ -181,8 +181,8 @@ mod tests {
 
     #[test]
     fn collection_matches_valorant_layout() {
-        let inv: Vec<WeaponSkin> = ["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Stinger", "Spectre", "Bucky", "Judge",
-            "Bulldog", "Guardian", "Phantom", "Vandal", "Marshal", "Outlaw", "Operator", "Ares", "Odin", "Melee"]
+        let inv: Vec<WeaponSkin> = ["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Bandit", "Stinger", "Spectre", "Bucky", "Judge",
+            "Bulldog", "Guardian", "Phantom", "Vandal", "Warden", "Marshal", "Outlaw", "Operator", "Ares", "Odin", "Melee"]
             .iter()
             .map(|w| ws(w, "Standard", true))
             .collect();
@@ -193,9 +193,9 @@ mod tests {
             .collect();
         let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
         assert_eq!(shape, vec![
-            vec![("SIDEARMS", s(&["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff"]))],
+            vec![("SIDEARMS", s(&["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Bandit"]))],
             vec![("SMGS", s(&["Stinger", "Spectre"])), ("SHOTGUNS", s(&["Bucky", "Judge"]))],
-            vec![("RIFLES", s(&["Bulldog", "Guardian", "Phantom", "Vandal"])), ("MELEE", s(&["Melee"]))],
+            vec![("RIFLES", s(&["Bulldog", "Guardian", "Phantom", "Vandal", "Warden"])), ("MELEE", s(&["Melee"]))],
             vec![("SNIPER RIFLES", s(&["Marshal", "Outlaw", "Operator"])), ("MACHINE GUNS", s(&["Ares", "Odin"]))],
         ]);
     }
@@ -249,12 +249,12 @@ mod tests {
     fn row_carries_note_and_full_inventory() {
         let mut p = pl("a", true, "", 0);
         p.rank_note = "MMR HTTP 400".into();
-        p.inventory = (0..19)
+        p.inventory = (0..21)
             .map(|i| WeaponSkin { weapon: format!("W{i}"), category: "c".into(), skin_name: "s".into(), icon: None, is_standard: true })
             .collect();
         let (a, _) = rows(&[p], 6, false, true);
         assert_eq!(a[0].rank_note, "MMR HTTP 400");
-        assert_eq!(a[0].inventory.len(), 19);
+        assert_eq!(a[0].inventory.len(), 21);
         assert_eq!(a[0].puuid, "a");
     }
 
