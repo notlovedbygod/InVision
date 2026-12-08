@@ -83,9 +83,9 @@ pub fn party_mates(allies: &[RowVm], enemies: &[RowVm], puuid: &str) -> Vec<char
 
 /// Valorant collection screen: 4 columns of (section title, weapons in that section).
 const COLLECTION: [&[(&str, &[&str])]; 4] = [
-    &[("SIDEARMS", &["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Bandit"])],
+    &[("SIDEARMS", &["Classic", "Shorty", "Frenzy", "Ghost", "Bandit", "Sheriff"])],
     &[("SMGS", &["Stinger", "Spectre"]), ("SHOTGUNS", &["Bucky", "Judge"])],
-    &[("RIFLES", &["Bulldog", "Guardian", "Phantom", "Vandal", "Warden"]), ("MELEE", &["Melee"])],
+    &[("RIFLES", &["Bulldog", "Guardian", "Warden", "Phantom", "Vandal"]), ("MELEE", &["Melee"])],
     &[("SNIPER RIFLES", &["Marshal", "Outlaw", "Operator"]), ("MACHINE GUNS", &["Ares", "Odin"])],
 ];
 
@@ -181,8 +181,8 @@ mod tests {
 
     #[test]
     fn collection_matches_valorant_layout() {
-        let inv: Vec<WeaponSkin> = ["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Bandit", "Stinger", "Spectre", "Bucky", "Judge",
-            "Bulldog", "Guardian", "Phantom", "Vandal", "Warden", "Marshal", "Outlaw", "Operator", "Ares", "Odin", "Melee"]
+        let inv: Vec<WeaponSkin> = ["Classic", "Shorty", "Frenzy", "Ghost", "Bandit", "Sheriff", "Stinger", "Spectre", "Bucky", "Judge",
+            "Bulldog", "Guardian", "Warden", "Phantom", "Vandal", "Marshal", "Outlaw", "Operator", "Ares", "Odin", "Melee"]
             .iter()
             .map(|w| ws(w, "Standard", true))
             .collect();
@@ -193,9 +193,9 @@ mod tests {
             .collect();
         let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
         assert_eq!(shape, vec![
-            vec![("SIDEARMS", s(&["Classic", "Shorty", "Frenzy", "Ghost", "Sheriff", "Bandit"]))],
+            vec![("SIDEARMS", s(&["Classic", "Shorty", "Frenzy", "Ghost", "Bandit", "Sheriff"]))],
             vec![("SMGS", s(&["Stinger", "Spectre"])), ("SHOTGUNS", s(&["Bucky", "Judge"]))],
-            vec![("RIFLES", s(&["Bulldog", "Guardian", "Phantom", "Vandal", "Warden"])), ("MELEE", s(&["Melee"]))],
+            vec![("RIFLES", s(&["Bulldog", "Guardian", "Warden", "Phantom", "Vandal"])), ("MELEE", s(&["Melee"]))],
             vec![("SNIPER RIFLES", s(&["Marshal", "Outlaw", "Operator"])), ("MACHINE GUNS", s(&["Ares", "Odin"]))],
         ]);
     }
